@@ -8,9 +8,9 @@ describe("form validation", () => {
     expect(validateCsvFile(new File(["x"], "events.csv"))).toBeNull();
   });
 
-  it("requiere cliente, modelo y una fecha no futura", () => {
-    expect(validatePredictionForm("", "model", "2020-01-01")).toMatch(/campos/);
-    expect(validatePredictionForm("1", "model", "2999-01-01")).toMatch(/futuro/);
-    expect(validatePredictionForm("1", "model", "2020-01-01")).toBeNull();
+  it("requiere cliente y una fecha no futura", () => {
+    expect(validatePredictionForm("", "2020-01-01")).toMatch(/campos/);
+    expect(validatePredictionForm("1", "2999-01-01")).toMatch(/futuro/);
+    expect(validatePredictionForm("1", "2020-01-01")).toBeNull();
   });
 });

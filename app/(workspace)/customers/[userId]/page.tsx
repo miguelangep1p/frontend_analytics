@@ -6,7 +6,7 @@ import { useApi } from "../../../../hooks/use-api";
 import { Customer, Pagination } from "../../../../lib/api";
 
 interface EventItem { id: string; eventTime: string; eventType: string; productId: string | null; brand: string | null; price: string | null; userSession: string | null }
-interface Feature { id: string; cutoffDate: string; daysSinceLastActivity: number; daysSinceLastPurchase: number; neverPurchased: boolean; viewsLast30Days: number; cartsLast30Days: number; previousPurchases: number; sessionsLast30Days: number }
+interface Feature { id: string; cutoffDate: string; daysSinceLastActivity: number; daysSinceLastPurchase: number; neverPurchased: boolean; viewsLast30Days: number; cartsLast30Days: number; previousPurchases: number; sessionsLast30Days: number; daysSinceLastCart: number; historicalConversionRate: string }
 
 export default function CustomerDetailPage() {
   const { userId } = useParams<{ userId: string }>();
